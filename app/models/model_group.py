@@ -1,0 +1,62 @@
+from django.db import models
+from .auth_users import *
+from .model_group import *
+from .model_teacher import *
+from .model_student import *
+
+# Guruhlar uchun model
+
+
+class Day(BaseModel):
+    title = models.CharField(max_length=50 )
+    descriptions = models.CharField(max_length=500 , blank=True, null=True)
+
+    def __str__(self):
+        return self.title
+
+
+class Rooms(BaseModel):
+    title = models.CharField(max_length=50 )
+    descriptions = models.CharField(max_length=500 , blank=True, null=True)
+
+    def __str__(self):
+        return self.title
+
+class TableType(BaseModel):
+    title = models.CharField(max_length=50 )
+    descriptions = models.CharField(max_length=500 , blank=True, null=True)
+
+    def __str__(self):
+        return self.title
+    
+
+class Table(BaseModel):
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+    room = models.ForeignKey(Rooms , on_delete=models.RESTRICT )
+    type = models.ForeignKey(TableType , on_delete=models.RESTRICT )
+    descriptions = models.CharField(max_length=500 , blank=True, null=True)
+
+    def __str__(self):
+        return self.start_time.__str__() + "  " + self.end_time.__str__()
+    
+class GroupStudent(BaseModel):
+    title = models.CharField(max_length=150 , unique=True)
+    course = models.ForeignKey(Course, on_delete=models.RESTRICT , related_name='course_teacher')
+    teacher = models.ManyToManyField(Teacher,  related_name='get_teacher')
+    table = models.ForeignKey(Table , on_delete=models.CASCADE )
+    created = models.DateField(auto_now_add=True)
+    updated = models.DateField(auto_now=True)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    descriptions = models.CharField(max_length=500 , blank=True, null=True)
+
+    def __str__(self):
+        return self.title
+
+
+
+
+
+
+
